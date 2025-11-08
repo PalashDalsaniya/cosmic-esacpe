@@ -1,0 +1,227 @@
+Nov 07, 2025 8:13:43 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.zip.GZIPInputStream.createInflater(GZIPInputStream.java:97)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:79)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:114)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.getResourceBundle(ResourceBundle.java:229)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.load(ResourceBundle.java:87)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:173)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:160)
+	at ca.sfu.cmpt276.fall2025.team14.app.CosmicEscape.main(CosmicEscape.java:28)
+
+Nov 07, 2025 8:14:58 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.zip.GZIPInputStream.createInflater(GZIPInputStream.java:97)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:79)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:114)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.getResourceBundle(ResourceBundle.java:229)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.load(ResourceBundle.java:87)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:173)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:160)
+	at ca.sfu.cmpt276.fall2025.team14.app.CosmicEscape.main(CosmicEscape.java:28)
+
+Nov 07, 2025 8:31:36 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.zip.GZIPInputStream.createInflater(GZIPInputStream.java:97)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:79)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:114)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.getResourceBundle(ResourceBundle.java:229)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.load(ResourceBundle.java:87)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:173)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:160)
+	at ca.sfu.cmpt276.fall2025.team14.app.CosmicEscape.main(CosmicEscape.java:28)
+
+Nov 07, 2025 8:32:33 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+java.lang.NullPointerException
+	at java.base/java.util.Objects.requireNonNull(Objects.java:220)
+	at java.base/java.util.zip.GZIPInputStream.createInflater(GZIPInputStream.java:97)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:79)
+	at java.base/java.util.zip.GZIPInputStream.<init>(GZIPInputStream.java:114)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.getResourceBundle(ResourceBundle.java:229)
+	at de.gurkenlabs.litiengine.resources.ResourceBundle.load(ResourceBundle.java:87)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:173)
+	at de.gurkenlabs.litiengine.resources.Resources.load(Resources.java:160)
+	at ca.sfu.cmpt276.fall2025.team14.app.CosmicEscape.main(CosmicEscape.java:28)
+
+Nov 07, 2025 8:40:20 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 8:40:20 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+de.gurkenlabs.litiengine.resources.ResourceLoadException: javax.imageio.IIOException: Can't get input stream from URL!
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:372)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1724)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:256)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:191)
+	at ca.sfu.cmpt276.fall2025.team14.screens.MainMenuScreen.render(MainMenuScreen.java:47)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.renderScreen(RenderComponent.java:213)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.renderGraphics(RenderComponent.java:166)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.render(RenderComponent.java:144)
+	at de.gurkenlabs.litiengine.GameLoop.process(GameLoop.java:93)
+	at de.gurkenlabs.litiengine.UpdateLoop.run(UpdateLoop.java:57)
+Caused by: javax.imageio.IIOException: Can't get input stream from URL!
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1363)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:48)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:12)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:370)
+	... 9 more
+Caused by: java.io.FileNotFoundException: C:\Users\Nanami\ProjectTeam14\sprites\background.png (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:183)
+	at java.base/java.net.URL.openStream(URL.java:1263)
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1361)
+	... 12 more
+
+Nov 07, 2025 8:41:46 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 8:41:46 PM de.gurkenlabs.litiengine.DefaultUncaughtExceptionHandler uncaughtException
+SEVERE: Game crashed! :(
+de.gurkenlabs.litiengine.resources.ResourceLoadException: javax.imageio.IIOException: Can't get input stream from URL!
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:372)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1724)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:256)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:191)
+	at ca.sfu.cmpt276.fall2025.team14.screens.MainMenuScreen.render(MainMenuScreen.java:47)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.renderScreen(RenderComponent.java:213)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.renderGraphics(RenderComponent.java:166)
+	at de.gurkenlabs.litiengine.graphics.RenderComponent.render(RenderComponent.java:144)
+	at de.gurkenlabs.litiengine.GameLoop.process(GameLoop.java:93)
+	at de.gurkenlabs.litiengine.UpdateLoop.run(UpdateLoop.java:57)
+Caused by: javax.imageio.IIOException: Can't get input stream from URL!
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1363)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:48)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:12)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:370)
+	... 9 more
+Caused by: java.io.FileNotFoundException: C:\Users\Nanami\ProjectTeam14\sprites\background.png (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:183)
+	at java.base/java.net.URL.openStream(URL.java:1263)
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1361)
+	... 12 more
+
+Nov 07, 2025 8:49:22 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 8:58:47 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 9:03:21 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 9:10:27 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 9:27:16 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 9:27:17 PM de.gurkenlabs.litiengine.UpdateLoop update
+SEVERE: javax.imageio.IIOException: Can't get input stream from URL!
+de.gurkenlabs.litiengine.resources.ResourceLoadException: javax.imageio.IIOException: Can't get input stream from URL!
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:372)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1756)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:256)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:191)
+	at ca.sfu.cmpt276.fall2025.team14.model.Button.<init>(Button.java:42)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic$1.loaded(GameLogic.java:94)
+	at de.gurkenlabs.litiengine.environment.Environment.lambda$load$16(Environment.java:1783)
+	at de.gurkenlabs.litiengine.environment.Environment.fireEvent(Environment.java:2498)
+	at de.gurkenlabs.litiengine.environment.Environment.load(Environment.java:1783)
+	at de.gurkenlabs.litiengine.environment.GameWorld.loadEnvironment(GameWorld.java:345)
+	at de.gurkenlabs.litiengine.environment.GameWorld.loadEnvironment(GameWorld.java:384)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic.loadLevel(GameLogic.java:167)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic.update(GameLogic.java:118)
+	at de.gurkenlabs.litiengine.UpdateLoop.update(UpdateLoop.java:154)
+	at de.gurkenlabs.litiengine.UpdateLoop.process(UpdateLoop.java:138)
+	at de.gurkenlabs.litiengine.GameLoop.process(GameLoop.java:87)
+	at de.gurkenlabs.litiengine.UpdateLoop.run(UpdateLoop.java:57)
+Caused by: javax.imageio.IIOException: Can't get input stream from URL!
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1363)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:48)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:12)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:370)
+	... 16 more
+Caused by: java.io.FileNotFoundException: C:\Users\Nanami\ProjectTeam14\sprites\prop-button.png (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:183)
+	at java.base/java.net.URL.openStream(URL.java:1263)
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1361)
+	... 19 more
+
+Nov 07, 2025 9:27:33 PM de.gurkenlabs.litiengine.UpdateLoop update
+SEVERE: javax.imageio.IIOException: Can't get input stream from URL!
+de.gurkenlabs.litiengine.resources.ResourceLoadException: javax.imageio.IIOException: Can't get input stream from URL!
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:372)
+	at java.base/java.util.concurrent.ConcurrentHashMap.computeIfAbsent(ConcurrentHashMap.java:1724)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:256)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.get(ResourcesContainer.java:191)
+	at ca.sfu.cmpt276.fall2025.team14.model.Button.<init>(Button.java:42)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic$1.loaded(GameLogic.java:94)
+	at de.gurkenlabs.litiengine.environment.Environment.lambda$load$16(Environment.java:1783)
+	at de.gurkenlabs.litiengine.environment.Environment.fireEvent(Environment.java:2498)
+	at de.gurkenlabs.litiengine.environment.Environment.load(Environment.java:1783)
+	at de.gurkenlabs.litiengine.environment.GameWorld.loadEnvironment(GameWorld.java:345)
+	at de.gurkenlabs.litiengine.environment.GameWorld.loadEnvironment(GameWorld.java:384)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic.restartLevel(GameLogic.java:174)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic.handleCollisions(GameLogic.java:143)
+	at ca.sfu.cmpt276.fall2025.team14.app.GameLogic.update(GameLogic.java:122)
+	at de.gurkenlabs.litiengine.UpdateLoop.update(UpdateLoop.java:154)
+	at de.gurkenlabs.litiengine.UpdateLoop.process(UpdateLoop.java:138)
+	at de.gurkenlabs.litiengine.GameLoop.process(GameLoop.java:87)
+	at de.gurkenlabs.litiengine.UpdateLoop.run(UpdateLoop.java:57)
+Caused by: javax.imageio.IIOException: Can't get input stream from URL!
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1363)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:48)
+	at de.gurkenlabs.litiengine.resources.Images.load(Images.java:12)
+	at de.gurkenlabs.litiengine.resources.ResourcesContainer.loadResource(ResourcesContainer.java:370)
+	... 17 more
+Caused by: java.io.FileNotFoundException: C:\Users\Nanami\ProjectTeam14\sprites\prop-button.png (The system cannot find the path specified)
+	at java.base/java.io.FileInputStream.open0(Native Method)
+	at java.base/java.io.FileInputStream.open(FileInputStream.java:185)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:139)
+	at java.base/java.io.FileInputStream.<init>(FileInputStream.java:109)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.connect(FileURLConnection.java:86)
+	at java.base/sun.net.www.protocol.file.FileURLConnection.getInputStream(FileURLConnection.java:183)
+	at java.base/java.net.URL.openStream(URL.java:1263)
+	at java.desktop/javax.imageio.ImageIO.read(ImageIO.java:1361)
+	... 20 more
+
+Nov 07, 2025 11:20:52 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 07, 2025 11:26:14 PM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 3:31:40 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 3:32:58 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 4:29:26 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 4:35:27 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 4:37:20 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 4:44:25 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 5:20:56 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 6:07:03 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 6:18:34 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 6:19:11 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
+Nov 08, 2025 6:19:56 AM de.gurkenlabs.litiengine.environment.tilemap.xml.TmxMap checkVersion
+WARNING: Tiled version 1.11.2 of map "tutorial" is greater than the supported version 1.10.x. Some features may not work.
