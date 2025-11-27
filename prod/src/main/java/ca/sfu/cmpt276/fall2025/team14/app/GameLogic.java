@@ -134,7 +134,7 @@ public final class GameLogic {
 
     // ----------- Main Game Loop -----------
 
-    private static void update() {
+    public static void update() {
         if (Game.world().environment() == null || STATE != GameState.INGAME) {
             return;
         }
@@ -417,10 +417,15 @@ public final class GameLogic {
 
     public static int getRemainingCrystals() { return remainingCrystals; }
     public static int getRemainingTime() { return remainingTime; }
+    public static int getCurrentLevelIndex() { return currentLevelIndex; }
+    public static boolean isTimeStopped() { return isTimeStopped; }
     public static GameState getState() {
         return STATE;
     }
     public static void setState(GameState state) {
         GameLogic.STATE = state;
+    }
+    public static void setRemainingTime(int i) {
+        remainingTime = i;
     }
 }

@@ -29,4 +29,8 @@ public class Lasers extends Punishment{
             Game.world().environment().remove(this);
         }
     }
+
+    public Button getButton() {
+        return button;
+    }
 }

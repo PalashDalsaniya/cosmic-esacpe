@@ -10,7 +10,7 @@ import static de.gurkenlabs.litiengine.Align.CENTER;
 public class LaserButton extends Button{
 
     public LaserButton() {
-        super("button");
+        super("prop-button_laser_unpressed");
     }
 
     @Override
