@@ -1,11 +1,13 @@
 package ca.sfu.cmpt276.fall2025.team14.model;
 
-import ca.sfu.cmpt276.fall2025.team14.model.*;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.*;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.Punishment;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.entities.IEntity;
-import ca.sfu.cmpt276.fall2025.team14.app.PowerupsManager;
-import ca.sfu.cmpt276.fall2025.team14.app.PunishmentsManager;
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
+import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 
 public  class CollisionManager {
 
@@ -67,11 +69,11 @@ public  class CollisionManager {
         // Teleporter (only activated when all crystals collected)
         if (entity instanceof Teleporter) {
             // teleporter will open only if player collides and all crystals are collected
-            if (GameLogic.getRemainingCrystals() == 0 GameLogic.getState() == GameLogic.GameState.INGAME) {
+            if (GameLogic.getRemainingCrystals() == 0 && GameLogic.getState() == GameLogic.GameState.INGAME) {
                 Game.loop().perform(1, () -> {
                     int nextLevel = GameLogic.getCurrentLevelIndex() + 1;
                     GameLogic.setCurrentLevelIndex(nextLevel);
-                    if (GameLogic.getCurrentLevelIndex >= GameLogic.getLevelCount()) {
+                    if (GameLogic.getCurrentLevelIndex() >= GameLogic.getLevelCount()) {
                         return;
                     }
                     GameLogic.loadLevel();
@@ -117,7 +119,7 @@ public  class CollisionManager {
             p.setHasAlienCharm(false);
             // Apply brief invulnerability to prevent immediate double-kill
             p.setInvulnerable(true);
-            Game.loop().perform(CHARM_INVULNERABILITY_DURATION, () -> p.setInvulnerable(false));
+            Game.loop().perform(PowerupsManager.getCharmInvulnerabilityDuration(), () -> p.setInvulnerable(false));
             return true;
         }
         return false;

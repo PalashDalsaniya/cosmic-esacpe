@@ -1,8 +1,12 @@
 package ca.sfu.cmpt276.fall2025.team14.model;
 
-import ca.sfu.cmpt276.fall2025.team14.app.CollisionManager;
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.*;
+import ca.sfu.cmpt276.fall2025.team14.model.CollisionManager;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Turret;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup.PowerUpType;
 import de.gurkenlabs.litiengine.Game;
 
 public class PowerupsManager {

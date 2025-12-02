@@ -7,6 +7,9 @@ import ca.sfu.cmpt276.fall2025.team14.model.punishments.Punishment;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Radiation;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Slime;
 import ca.sfu.cmpt276.fall2025.team14.screens.InGameScreen;
+import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
+import ca.sfu.cmpt276.fall2025.team14.model.CollisionManager;
 
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.entities.IEntity;
