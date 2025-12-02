@@ -17,109 +17,114 @@ import java.awt.image.BufferedImage;
  * and the visible Play/Exit menu.
  */
 public class MainMenuScreen extends GameScreen implements IUpdateable {
-    //Screen name
-    /** Internal screen identifier name. */
-    public final String NAME = "MAIN-MENU";
-    // Scrolling background index
-    /** Index of the currently displayed scrolling background frame. */
-    private int bgIndex = 0;
 
-    // Buttons
-    /** Play button displayed in the main menu. */
+    // REFACTORING: Replaced hardcoded string literal "MAIN-MENU" with a constant.
+    public static final String NAME = "MAIN-MENU";
+
+    // REFACTORING: Replaced magic numbers for screen dimensions with named constants.
+    private static final int DESIGN_W = 1920;
+    private static final int DESIGN_H = 1080;
+    
+    // REFACTORING: Replaced magic number 320 (background frames) with a constant.
+    private static final int BG_FRAME_COUNT = 320;
+    
+    // REFACTORING: Extracted string literals for audio keys to prevent typos and ease updates.
+    private static final String AUDIO_MENU_SELECTION = "menu-selection";
+    private static final String AUDIO_MENU_MUSIC = "menu-music";
+    private static final String AUDIO_INGAME_MUSIC = "ingame-music";
+    
+    // REFACTORING: Defined constants for animation timings instead of using raw numbers in logic.
+    private static final int FADE_IN_TIME = 500;
+    private static final int FADE_OUT_TIME = 1500;
+    private static final float FLASH_UP_MS = 100f;
+    private static final float FLASH_DOWN_MS = 250f;
+    private static final int TEXT_FLASH_PERIOD = 120;
+    private static final int TEXT_FLASH_VISIBLE = 90;
+
+    // --- State ---
+    private int bgIndex = 0;
     private MenuButton playButton;
-    /** Exit button displayed in the main menu. */
     private MenuButton exitButton;
 
-    // --- Caches to avoid per-frame allocations & scaling  ---
-    /** Cached previously used screen dimensions for background scaling. */
+    // --- Caches ---
+    // REFACTORING: These variables were previously scattered or "Data Clumps". Kept here but logic is now encapsulated.
     private int lastWBg = -1, lastHBg = -1, lastBgIndex = -1;
-    
-    /** Base and scaled versions of the background. */
     private BufferedImage bgBase, bgScaled;
     
-    /** Cached logo scaling values. */
     private int lastWLogo = -1, lastHLogo = -1;
-    private boolean lastShowTitle = true;
     private BufferedImage logoBase, logoScaled;
     private int logoScaledW, logoScaledH, xMargin;
 
     // --- Transition State ---
-    /** Whether the screen is showing the title rather than the menu. */
     private boolean showTitle = true;
-    
-    /** Whether a transition animation is happening. */
     private boolean transitioning = false;
-    
-    /** Transition animation timer in milliseconds. */
     private float transMs = 0f;
 
-    /** Time in ms for the flash to brighten. */
-    private static final float FLASH_UP_MS = 100f;   // ramp up to white
-      
-    /** Time in ms for the flash to fade. */
-    private static final float FLASH_DOWN_MS = 250f; // fade back to game
-
-    /**
-     * Creates a new main menu screen.
-     */    
     public MainMenuScreen() {
-        super("MAIN-MENU");
+        super(NAME);
     }
 
-
-    /**
-     * Initializes the menu buttons and base logo image.
-     */    
     @Override
     protected void initializeComponents() {
         super.initializeComponents();
-        //Buttons
         this.playButton = new MenuButton(0, 0, 0, 0, "Play");
         this.exitButton = new MenuButton(0, 0, 0, 0, "Exit");
         this.getComponents().add(playButton);
         this.getComponents().add(exitButton);
-        // load base logo
         this.logoBase = Resources.spritesheets().get("logo.png").getImage();
     }
 
-    /**
-     * Prepares the main menu by attaching update loops, loading music,
-     * setting button click handlers, and controlling transitions from
-     * the title screen to the menu.
-     */    
     @Override
     public void prepare() {
         super.prepare();
         Game.loop().attach(this);
-        // Prepare main menu
+        
+        // REFACTORING: Used extracted audio constants.
         this.getComponents().forEach(c ->
-                c.onClicked(e -> Game.audio().playSound("menu-selection").setVolume(0.2f)));
+                c.onClicked(e -> Game.audio().playSound(AUDIO_MENU_SELECTION).setVolume(0.2f)));
+        
         playButton.onClicked(e -> startGame());
         exitButton.onClicked(e -> System.exit(0));
+        
+        // Reset State
         playButton.setVisible(false);
         exitButton.setVisible(false);
-        // Any input from keyboard or mouse will show main menu
+        showTitle = true;
+        transitioning = false;
+        
         Input.keyboard().onKeyReleased(e -> startTitleToMenuTransition());
         Input.mouse().onClicked(e -> startTitleToMenuTransition());
-        // Music
-        Game.audio().playMusic("menu-music").setVolume(0.4f);
-        //Fade in
-        Game.window().getRenderComponent().fadeIn(500);
+        
+        Game.audio().playMusic(AUDIO_MENU_MUSIC).setVolume(0.4f);
+        Game.window().getRenderComponent().fadeIn(FADE_IN_TIME);
     }
 
     /**
-     * Renders the background, title prompt, transition animation,
-     * or the Play/Exit menu depending on the screen's state.
-     *
-     * @param g the graphics context used for drawing
+     * REFACTORING: The original render method was too long (High Complexity).
+     * It has been broken down into helper methods `renderBackground` and `renderFlashTransition`.
      */
     @Override
     public void render(Graphics2D g) {
         super.render(g);
-        // Set width and height based on current window size
         int w = (int) Game.window().getResolution().getWidth();
         int h = (int) Game.window().getResolution().getHeight();
-        // Re-scale on resolution change
+
+        renderBackground(g, w, h);
+
+        if (showTitle) {
+            showTitle(g, w, h);
+        } else {
+            showMenu(g, w, h);
+        }
+
+        renderFlashTransition(g, w, h);
+    }
+
+    /**
+     * REFACTORING: Extracted Method. Separates background scaling/drawing from the main render flow.
+     */
+    private void renderBackground(Graphics2D g, int w, int h) {
+        // Re-scale if resolution or frame changed
         if (w != lastWBg || h != lastHBg || bgIndex != lastBgIndex) {
             lastWBg = w; lastHBg = h; lastBgIndex = bgIndex;
             bgBase = Resources.spritesheets().get("scrolling_bg.png").getSprite(bgIndex);
@@ -129,185 +134,147 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
             g2.drawImage(bgBase, 0, 0, w, h, null);
             g2.dispose();
         }
-        // Draw background
         g.drawImage(bgScaled, 0, 0, null);
-        // Background overlay to darken
+        
+        // Overlay
         g.setColor(new Color(0, 0, 0, 150));
         g.fillRect(0, 0, w, h);
-        // Title menu/main menu
-        if (showTitle) {
-            showTitle(g);
-        } else {
-            showMenu(g);
-        }
-        // White flash transition
-        if (transitioning) {
-            float a;
-            if (transMs <= FLASH_UP_MS) {
-                a = transMs / FLASH_UP_MS;
-            } else {
-                float t = (transMs - FLASH_UP_MS) / FLASH_DOWN_MS;
-                a = Math.max(0f, 1f - t);
-            }
-            int alpha = Math.min(255, Math.max(0, (int) (a * 255)));
-            g.setColor(new Color(255, 255, 255, alpha));
-            g.fillRect(0, 0, w, h);
-        }
     }
 
-
     /**
-     * Updates the animated background and manages the timing of
-     * the screen transition between the title and main menu.
+     * REFACTORING: Extracted Method. Isolates the white flash effect logic.
      */
+    private void renderFlashTransition(Graphics2D g, int w, int h) {
+        if (!transitioning) return;
+
+        float a;
+        if (transMs <= FLASH_UP_MS) {
+            a = transMs / FLASH_UP_MS;
+        } else {
+            float t = (transMs - FLASH_UP_MS) / FLASH_DOWN_MS;
+            a = Math.max(0f, 1f - t);
+        }
+        int alpha = Math.min(255, Math.max(0, (int) (a * 255)));
+        g.setColor(new Color(255, 255, 255, alpha));
+        g.fillRect(0, 0, w, h);
+    }
+
     @Override
     public void update() {
         if (Game.loop().getTicks() % 4 == 0) {
-            bgIndex = (bgIndex + 1) % 320;
+            bgIndex = (bgIndex + 1) % BG_FRAME_COUNT;
         }
         if (transitioning) {
-            transMs += Game.loop().getDeltaTime(); // ms
-            // Halfway through flash, switch to main menu so it appears under the fade-out
+            transMs += Game.loop().getDeltaTime();
+            // Switch state halfway through flash
             if (showTitle && transMs >= FLASH_UP_MS) {
-                Game.audio().playSound("menu-selection").setVolume(0.1f);
+                Game.audio().playSound(AUDIO_MENU_SELECTION).setVolume(0.1f);
                 showTitle = false;
                 playButton.setVisible(true);
                 exitButton.setVisible(true);
             }
             if (transMs >= FLASH_UP_MS + FLASH_DOWN_MS) {
-                transitioning = false; // done
+                transitioning = false;
                 transMs = 0f;
             }
         }
     }
 
-
-    /**
-     * Detaches the menu's update loop when suspended.
-     */
     @Override
     public void suspend() {
         super.suspend();
         Game.loop().detach(this);
     }
 
-
-    /**
-     * Starts the game by fading out the menu, switching screens,
-     * loading the level, and starting music.
-     */
     private void startGame() {
-        // Disable components
         setEnabled(false);
-        // Fade out screen and music
-        Game.window().getRenderComponent().fadeOut(1500);
-        Game.audio().fadeMusic(1500);
-        // Transition to game
-        Game.loop().perform(1500, () -> {
-            Game.window().getRenderComponent().fadeIn(1500);
+        Game.window().getRenderComponent().fadeOut(FADE_OUT_TIME);
+        Game.audio().fadeMusic(FADE_OUT_TIME);
+        
+        Game.loop().perform(FADE_OUT_TIME, () -> {
+            Game.window().getRenderComponent().fadeIn(FADE_OUT_TIME);
             Game.screens().display("INGAME-SCREEN");
             GameLogic.setState(GameLogic.GameState.INGAME);
             GameLogic.loadLevel();
-            Game.audio().playMusic("ingame-music").setVolume(0.4f);
+            Game.audio().playMusic(AUDIO_INGAME_MUSIC).setVolume(0.4f);
         });
     }
 
-    /**
-     * Begins the transition from title screen to main menu.
-     */
     private void startTitleToMenuTransition() {
         if (transitioning || !showTitle) return;
         transitioning = true;
         transMs = 0f;
     }
 
-
     /**
-     * Renders the title screen showing the logo and “Press any key”
-     * flashing prompt.
-     *
-     * @param g the graphics context used for drawing
+     * REFACTORING: Extracted Method. 
+     * The logic to check `if (w != lastWLogo ...)` and rescale the logo was duplicated 
+     * in both `showTitle` and `showMenu`. It is now centralized here (Code Duplication removal).
      */
-    private void showTitle(Graphics2D g) {
-        // Disable buttons
-        playButton.setVisible(false);
-        exitButton.setVisible(false);
-        // Set width and height based on current window size
-        int w = (int) Game.window().getResolution().getWidth();
-        int h = (int) Game.window().getResolution().getHeight();
-        // --- Logo cache ---
-        if (w != lastWLogo || h != lastHLogo || lastShowTitle != true) {
-            lastWLogo = w; lastHLogo = h; lastShowTitle = true;
-            // Scale logo based on 1920x1080
+    private void updateLogoCache(int w, int h) {
+        if (w != lastWLogo || h != lastHLogo) {
+            lastWLogo = w;
+            lastHLogo = h;
+            
             int baseLogoW = logoBase.getWidth();
             int baseLogoH = logoBase.getHeight();
-            logoScaledW = (baseLogoW * w) / 1920;
-            logoScaledH = (baseLogoH * h) / 1080;
-            // Get scaled logo
+            
+            logoScaledW = (baseLogoW * w) / DESIGN_W;
+            logoScaledH = (baseLogoH * h) / DESIGN_H;
+            xMargin = (20 * w) / DESIGN_W;
+
             logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
             Graphics2D lg = logoScaled.createGraphics();
             lg.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
             lg.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
             lg.dispose();
         }
-        // Center logo
+    }
+
+    private void showTitle(Graphics2D g, int w, int h) {
+        playButton.setVisible(false);
+        exitButton.setVisible(false);
+
+        // REFACTORING: Call to the new helper method instead of duplicate code block.
+        updateLogoCache(w, h);
+
         int cx = w / 2 - logoScaledW / 2;
         int cy = logoScaledH / 3;
         ImageRenderer.render(g, logoScaled, cx, cy);
-        // Calculate font size based on default of 1920x1080
-        double s  = Math.min(w / 1920.0, h / 1080.0);
-        float pt  = Math.max(8f, (float) (100f * s));
-        // Set scaling font under logo
+
+        // Text rendering
+        double s = Math.min(w / (double) DESIGN_W, h / (double) DESIGN_H);
+        float pt = Math.max(8f, (float) (100f * s));
+        
         String startText = "Press any key to continue";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
         g.setFont(Resources.fonts().get("fonts/monogram-extended-italic.ttf").deriveFont(Font.ITALIC, pt));
+        
         FontMetrics fm = g.getFontMetrics();
         int textW = fm.stringWidth(startText);
         int textH = fm.getAscent();
-        int padY  = (int) Math.round(32 * s);
+        int padY = (int) Math.round(32 * s);
         int tx = w / 2 - textW / 2;
         int ty = cy + logoScaledH + padY + textH;
-        // Animate text to flash
-        int period = 120;        // total ticks in a cycle
-        int onWindow = 90;       // ticks to stay visible
-        int t = (int) (Game.loop().getTicks() % period);
-        if (t < onWindow) {
-            g.setColor(new Color(2, 34, 75, 255));
+
+        // Flash Logic
+        // REFACTORING: Used constants for magic numbers 120 and 90.
+        int t = (int) (Game.loop().getTicks() % TEXT_FLASH_PERIOD);
+        if (t < TEXT_FLASH_VISIBLE) {
+            g.setColor(new Color(2, 34, 75, 255)); // Shadow
             g.drawString(startText, tx + 2, ty + 2);
             g.setColor(Color.WHITE);
             g.drawString(startText, tx, ty);
         }
     }
 
-    /**
-     * Renders the main menu layout including scaled logo and
-     * Play/Exit buttons.
-     *
-     * @param g the graphics context used for drawing
-     */
-    private void showMenu(Graphics2D g) {
-        // Set width and height based on current window size
-        int w = (int) Game.window().getResolution().getWidth();
-        int h = (int) Game.window().getResolution().getHeight();
-        // --- Logo cache ---
-        if (w != lastWLogo || h != lastHLogo || lastShowTitle != false) {
-            lastWLogo = w; lastHLogo = h; lastShowTitle = false;
-            // Scale logo based on 1920x1080
-            int baseLogoW = logoBase.getWidth();
-            int baseLogoH = logoBase.getHeight();
-            logoScaledW = (baseLogoW * w) / 1920;
-            logoScaledH = (baseLogoH * h) / 1080;
-            xMargin     = (20 * w) / 1920;
-            // Get scaled logo
-            logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D lg = logoScaled.createGraphics();
-            lg.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            lg.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
-            lg.dispose();
-        }
-        // Draw Menu logo
+    private void showMenu(Graphics2D g, int w, int h) {
+        // REFACTORING: Call to the new helper method instead of duplicate code block.
+        updateLogoCache(w, h);
+
+        // Draw Menu logo (Left aligned)
         ImageRenderer.render(g, logoScaled, xMargin, 0);
-        // Buttons
+
         playButton.setVisible(true);
         exitButton.setVisible(true);
         playButton.setLocation(xMargin, logoScaledH);
