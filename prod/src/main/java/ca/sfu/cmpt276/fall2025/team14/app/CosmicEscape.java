@@ -51,6 +51,28 @@ public class CosmicEscape {
         Game.window().setIcon(Resources.images().get("sprites/icon.png"));
 
         // Register custom object loaders
+        registerCustomObjects();
+
+        // initialize game logic
+        GameLogic.init();
+
+        // add screens
+        Game.screens().add(new MainMenuScreen());
+        Game.screens().add(new InGameScreen());
+        Game.screens().add(new WinScreen());
+
+        // Initialize sound
+        Game.config().sound().setMusicVolume(0.5f);
+        Game.config().sound().setSoundVolume(0.5f);
+
+        // start the game loop
+        Game.start();
+    }
+
+    /**
+     * Helper function that loads custom classes and map objects.
+     */
+    private static void registerCustomObjects() {
         PropMapObjectLoader.registerCustomPropType(Button.class);
         PropMapObjectLoader.registerCustomPropType(DoorButton.class);
         PropMapObjectLoader.registerCustomPropType(LaserButton.class);
@@ -67,21 +89,6 @@ public class CosmicEscape {
         PropMapObjectLoader.registerCustomPropType(AlienCharm.class);
         PropMapObjectLoader.registerCustomPropType(Vision.class);
         Environment.registerMapObjectLoader(new PathMapObjectLoader());
-
-        // initialize game logic
-        GameLogic.init();
-
-        // add screens
-        Game.screens().add(new MainMenuScreen());
-        Game.screens().add(new InGameScreen());
-        Game.screens().add(new WinScreen());
-
-        // Initialize sound
-        Game.config().sound().setMusicVolume(0.5f);
-        Game.config().sound().setSoundVolume(0.5f);
-
-        // start the game loop
-        Game.start();
     }
 }
 
