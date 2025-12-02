@@ -1,6 +1,7 @@
 package ca.sfu.cmpt276.fall2025.team14.screens;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.screens.gui.MenuButton;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.IUpdateable;
 import de.gurkenlabs.litiengine.graphics.ImageRenderer;

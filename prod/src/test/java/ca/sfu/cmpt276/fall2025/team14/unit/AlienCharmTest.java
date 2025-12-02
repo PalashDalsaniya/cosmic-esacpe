@@ -1,10 +1,9 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.AlienCharm;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.AlienCharm;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.model.PowerUpType;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -25,7 +24,7 @@ public class AlienCharmTest extends IntegrationTestBase {
     @Test
     public void testGetType() {
         AlienCharm charm = new AlienCharm();
-        assertTrue(charm.getType() == PowerUpType.ALIEN_CHARM);
+        assertTrue(charm.getType() == Powerup.PowerUpType.ALIEN_CHARM);
     }
 
     // test alien charm powerup

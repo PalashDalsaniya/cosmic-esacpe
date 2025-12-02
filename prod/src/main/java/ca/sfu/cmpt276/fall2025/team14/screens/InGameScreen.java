@@ -1,7 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.screens;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Radiation;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.Radiation;
+import ca.sfu.cmpt276.fall2025.team14.screens.gui.GameHUD;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.IUpdateable;
 import de.gurkenlabs.litiengine.graphics.ShapeRenderer;

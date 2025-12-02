@@ -1,11 +1,12 @@
 package ca.sfu.cmpt276.fall2025.team14.app;
 
 import ca.sfu.cmpt276.fall2025.team14.model.*;
-import ca.sfu.cmpt276.fall2025.team14.model.Door;
-import ca.sfu.cmpt276.fall2025.team14.model.Vision;
-import ca.sfu.cmpt276.fall2025.team14.model.Invisibility;
-import ca.sfu.cmpt276.fall2025.team14.model.Jetpack;
-import ca.sfu.cmpt276.fall2025.team14.model.Timestop;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.*;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.AlienCharm;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Invisibility;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Jetpack;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Timestop;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.*;
 import ca.sfu.cmpt276.fall2025.team14.screens.InGameScreen;
 import ca.sfu.cmpt276.fall2025.team14.screens.MainMenuScreen;
 import ca.sfu.cmpt276.fall2025.team14.screens.WinScreen;

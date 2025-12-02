@@ -1,8 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.model.Alien;
-import ca.sfu.cmpt276.fall2025.team14.model.AlienController;
-import ca.sfu.cmpt276.fall2025.team14.utils.FollowPathState;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
+import ca.sfu.cmpt276.fall2025.team14.model.controllers.AlienController;
+import ca.sfu.cmpt276.fall2025.team14.model.controllers.FollowPathState;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

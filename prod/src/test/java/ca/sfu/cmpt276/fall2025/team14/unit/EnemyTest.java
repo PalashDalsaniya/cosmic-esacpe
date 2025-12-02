@@ -1,9 +1,6 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Alien;
-import ca.sfu.cmpt276.fall2025.team14.model.Enemy;
-import ca.sfu.cmpt276.fall2025.team14.model.Turret;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Enemy;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 

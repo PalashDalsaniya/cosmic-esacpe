@@ -1,8 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.integration;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.model.Button;
-import ca.sfu.cmpt276.fall2025.team14.model.Door;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Button;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Door;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 

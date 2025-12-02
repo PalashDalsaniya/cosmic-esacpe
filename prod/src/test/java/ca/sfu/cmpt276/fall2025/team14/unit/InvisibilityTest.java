@@ -1,10 +1,9 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Invisibility;
-import ca.sfu.cmpt276.fall2025.team14.model.PowerUpType;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Invisibility;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
@@ -17,7 +16,7 @@ public class InvisibilityTest extends IntegrationTestBase {
     @Test
     public void testInvisibilityGetType() {
         Invisibility invisibility = new Invisibility();
-        assertEquals(PowerUpType.INVISIBILITY, invisibility.getType());
+        assertEquals(Powerup.PowerUpType.INVISIBILITY, invisibility.getType());
     }
 
     // test invisibility powerup on player
