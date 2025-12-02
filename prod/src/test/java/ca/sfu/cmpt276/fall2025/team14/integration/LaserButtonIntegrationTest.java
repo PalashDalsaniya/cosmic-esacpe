@@ -1,8 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.integration;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.model.LaserButton;
-import ca.sfu.cmpt276.fall2025.team14.model.Lasers;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.LaserButton;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.Lasers;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

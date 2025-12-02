@@ -1,6 +1,6 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.model.Button;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Button;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;

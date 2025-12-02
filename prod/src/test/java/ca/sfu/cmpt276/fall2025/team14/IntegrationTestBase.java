@@ -1,7 +1,7 @@
 package ca.sfu.cmpt276.fall2025.team14;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.resources.Resources;
 import org.junit.jupiter.api.BeforeAll;

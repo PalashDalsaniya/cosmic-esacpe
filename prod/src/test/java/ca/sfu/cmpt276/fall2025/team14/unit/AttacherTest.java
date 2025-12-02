@@ -1,9 +1,7 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.model.Enemy;
-import ca.sfu.cmpt276.fall2025.team14.model.Turret;
-import ca.sfu.cmpt276.fall2025.team14.model.Vision;
-import ca.sfu.cmpt276.fall2025.team14.model.Button;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Turret;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Vision;
 import ca.sfu.cmpt276.fall2025.team14.utils.ButtonAttacher;
 import ca.sfu.cmpt276.fall2025.team14.utils.VisionAttacher;
 import de.gurkenlabs.litiengine.entities.Creature;

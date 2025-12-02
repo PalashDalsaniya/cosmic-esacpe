@@ -1,8 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import org.junit.jupiter.api.BeforeEach;
-import ca.sfu.cmpt276.fall2025.team14.model.Crystal;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Crystal;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

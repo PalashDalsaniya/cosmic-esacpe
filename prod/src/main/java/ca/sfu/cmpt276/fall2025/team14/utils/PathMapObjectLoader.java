@@ -1,7 +1,7 @@
 package ca.sfu.cmpt276.fall2025.team14.utils;
 
-import ca.sfu.cmpt276.fall2025.team14.model.Alien;
-import ca.sfu.cmpt276.fall2025.team14.model.AlienController;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
+import ca.sfu.cmpt276.fall2025.team14.model.controllers.AlienController;
 import de.gurkenlabs.litiengine.entities.IEntity;
 import de.gurkenlabs.litiengine.environment.Environment;
 import de.gurkenlabs.litiengine.environment.MapObjectLoader;

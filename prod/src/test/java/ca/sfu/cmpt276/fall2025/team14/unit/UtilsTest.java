@@ -1,7 +1,7 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
 import ca.sfu.cmpt276.fall2025.team14.utils.PathMapObjectLoader;
-import ca.sfu.cmpt276.fall2025.team14.utils.FollowPathState;
+import ca.sfu.cmpt276.fall2025.team14.model.controllers.FollowPathState;
 import de.gurkenlabs.litiengine.entities.Creature;
 import org.junit.jupiter.api.Test;
 

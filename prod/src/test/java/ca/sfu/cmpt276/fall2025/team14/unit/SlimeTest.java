@@ -1,10 +1,10 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
-import ca.sfu.cmpt276.fall2025.team14.model.Slime;
-import ca.sfu.cmpt276.fall2025.team14.model.PunishmentType;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.Punishment;
+import ca.sfu.cmpt276.fall2025.team14.model.punishments.Slime;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -27,7 +27,7 @@ public class SlimeTest extends IntegrationTestBase {
     @Test
     void testGetPunishmentType() {
         Slime s = new Slime();
-        assertEquals(PunishmentType.SLIME, s.getPunishmentType());
+        assertEquals(Punishment.PunishmentType.SLIME, s.getPunishmentType());
     }
 
     @Test

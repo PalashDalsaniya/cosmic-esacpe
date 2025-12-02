@@ -1,8 +1,8 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Teleporter;
-import ca.sfu.cmpt276.fall2025.team14.model.TeleporterAnimationController;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Teleporter;
+import ca.sfu.cmpt276.fall2025.team14.model.controllers.TeleporterAnimationController;
 
 import de.gurkenlabs.litiengine.resources.Resources;
 import org.junit.jupiter.api.Test;

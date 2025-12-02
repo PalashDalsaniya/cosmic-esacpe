@@ -1,6 +1,9 @@
 package ca.sfu.cmpt276.fall2025.team14.utils;
 
-import ca.sfu.cmpt276.fall2025.team14.model.*;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Enemy;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Turret;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Vision;
 import de.gurkenlabs.litiengine.Direction;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.entities.Creature;

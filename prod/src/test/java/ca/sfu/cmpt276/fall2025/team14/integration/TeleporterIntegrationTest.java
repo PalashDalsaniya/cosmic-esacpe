@@ -1,9 +1,9 @@
 package ca.sfu.cmpt276.fall2025.team14.integration;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
-import ca.sfu.cmpt276.fall2025.team14.model.Teleporter;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Teleporter;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

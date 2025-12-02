@@ -1,10 +1,9 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
-import ca.sfu.cmpt276.fall2025.team14.app.GameLogic;
-import ca.sfu.cmpt276.fall2025.team14.model.AlienCharm;
-import ca.sfu.cmpt276.fall2025.team14.model.Player;
-import ca.sfu.cmpt276.fall2025.team14.model.Powerup;
-import ca.sfu.cmpt276.fall2025.team14.model.PowerUpType;
+import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.AlienCharm;
+import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
