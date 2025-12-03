@@ -23,22 +23,50 @@ public  class CollisionManager {
         if (Game.world().environment() == null) {
             return;
         }
-        // for loop will get every entity and check it against player
-        for (IEntity entity : Game.world().environment().getEntities()) {
-            boolean isColliding = isCollidingWithPlayer(entity);
-            // Enemies
-            if (entity instanceof Enemy) {
-                if (( (Enemy) entity).playerInLos() || isColliding) {
-                    if (!isPlayerProtected()) {
-                        GameLogic.testRestartLevel();
-                    }
-                    continue;
+
+        // check enemies
+        for (Enemy enemy : Game.world().environment().getEntities(Enemy.class)) {
+            boolean isColliding = isCollidingWithPlayer(enemy);
+            if (enemy.playerInLos() || isColliding) {
+                if (!isPlayerProtected()) {
+                    GameLogic.testRestartLevel();
+                    return; // player died so no need to check other collisions
                 }
-                continue;
             }
-            // All other entities
-            if (isColliding) {
-                collisionHelper(entity);
+        }
+
+        // check buttons
+        for (Button button : Game.world().environment().getEntities(Button.class)) {
+            if (isCollidingWithPlayer(button)) {
+                buttonCollision(button);
+            }
+        }
+
+        // check teleporter
+        for (Teleporter teleporter : Game.world().environment().getEntities(Teleporter.class)) {
+            if (isCollidingWithPlayer(teleporter)) {
+                teleporterCollision(teleporter);
+            }
+        }
+
+        // check crystals
+        for (Crystal crystal : Game.world().environment().getEntities(Crystal.class)) {
+            if (isCollidingWithPlayer(crystal)) {
+                crystalCollision(crystal);
+            }
+        }
+
+        // check powerups
+        for (Powerup powerup : Game.world().environment().getEntities(Powerup.class)) {
+            if (isCollidingWithPlayer(powerup)) {
+                powerupCollision(powerup);
+            }
+        }
+
+        // check punishments
+        for (Punishment punishment : Game.world().environment().getEntities(Punishment.class)) {
+            if (isCollidingWithPlayer(punishment)) {
+                punishmentCollision(punishment);
             }
         }
     }
@@ -67,7 +95,6 @@ public  class CollisionManager {
             powerupCollision((Powerup) entity);
         } else if (entity instanceof Punishment) {
             punishmentCollision((Punishment) entity);
-            }
         }
     }
 
