@@ -118,18 +118,20 @@ public class PowerupsManager {
         }
         // Pause/unpause all Aliens
         for (Alien alien : Game.world().environment().getEntities(Alien.class)) {
-            // Pause animation
-            if (paused) alien.animations().getCurrent().pause();
-            else alien.animations().getCurrent().unpause();
-            // Stop movement
-            alien.setTurnOnMove(!paused);
-            alien.getVelocity().setBaseValue(paused ? 0 : Alien.getDefaultVelocity());
+            if (paused) {
+                alien.pause();
+            } else {
+                alien.unpause();
+            }
         }
 
         // Pause/unpause all Turrets
         for (Turret turret : Game.world().environment().getEntities(Turret.class)) {
-            // Animations and movement handled in class
-            turret.setDegPerSec(paused ? 0: Turret.getDefaultDegPerSec());
+            if (paused) {
+                turret.pause();
+            } else {
+                turret.unpause();
+            }
         }
     }
 

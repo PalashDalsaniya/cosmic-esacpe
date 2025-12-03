@@ -131,6 +131,14 @@ public class Turret extends Enemy {
         }
     }
 
+    public void pause() {
+        setDegPerSec(0);
+    }
+
+    public void unpause() {
+        setDegPerSec(getDefaultDegPerSec());
+    }
+
     @Override
     public boolean playerInLos() {
         Rectangle2D playerCB = Player.instance().getCollisionBox();

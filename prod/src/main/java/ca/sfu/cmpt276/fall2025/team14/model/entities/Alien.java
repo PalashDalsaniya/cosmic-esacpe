@@ -74,6 +74,18 @@ public class Alien extends Enemy {
         return playerCB.intersects(vision.getBoundingBox());
     }
 
+    public void pause() {
+        animations().getCurrent().pause();
+        setTurnOnMove(false);
+        getVelocity().setBaseValue(0f);
+    }
+
+    public void unpause() {
+        animations().getCurrent().unpause();
+        setTurnOnMove(true);
+        getVelocity().setBaseValue(getDefaultVelocity());
+    }
+
     /**
      * Returns the default velocity for alien movement.
      *
