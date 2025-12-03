@@ -76,7 +76,6 @@ public class Player extends Creature implements IUpdateable {
         return instance;
     }
 
-
     /**
      * Creates the player's animation controller responsible for managing sprite animations.
      *
@@ -110,42 +109,6 @@ public class Player extends Creature implements IUpdateable {
     }
 
     /**
-     * Gets the movement controller currently assigned to the player.
-     *
-     * @return the player's {@link IMovementController}
-     */
-    public IMovementController getMovementController() {
-        return this.movement();
-    }
-
-    /**
-     * Checks if the player is currently invisible.
-     *
-     * @return true if the Invisibility power-up is active, false otherwise.
-     */
-    public boolean isInvisible() {
-        return this.isInvisible;
-    }
-
-    /**
-     * Checks if the player is currently holding an Alien Charm.
-     *
-     * @return true if the player has an Alien Charm, false otherwise.
-     */
-    public boolean hasAlienCharm() {
-        return this.hasAlienCharm;
-    }
-
-    /**
-     * Checks if the player is currently invulnerable.
-     *
-     * @return true if the player is invulnerable, false otherwise.
-     */
-    public boolean isInvulnerable() {
-        return this.isInvulnerable;
-    }
-
-    /**
      * Resets all active power-up effects on the player.
      * This is called by {@link GameLogic}
      * when the level is restarted.
@@ -164,17 +127,7 @@ public class Player extends Creature implements IUpdateable {
         hasAlienCharm = false;
     }
 
-    /**
-     * Returns the existing player instance without creating a new one. For testing purposes.
-     *
-     * @return the current {@link Player} instance, or null if uninitialized
-     */
-    public static Player getInstance() {
-        if (instance == null) {
-            instance = new Player();
-        }
-        return instance;
-    }
+    // HELPERS
 
     /**
      * Returns the constant default player velocity.
@@ -182,6 +135,24 @@ public class Player extends Creature implements IUpdateable {
      * @return the default movement speed
      */
     public static float getPlayerDefaultVelocity() { return PLAYER_DEFAULT_VELOCITY; }
+
+    /**
+     * Gets the movement controller currently assigned to the player.
+     *
+     * @return the player's {@link IMovementController}
+     */
+    public IMovementController getMovementController() {
+        return this.movement();
+    }
+
+    /**
+     * Checks if the player is currently invulnerable.
+     *
+     * @return true if the player is invulnerable, false otherwise.
+     */
+    public boolean isInvulnerable() {
+        return this.isInvulnerable;
+    }
 
     /**
      * Sets whether the player is invisible.
@@ -203,4 +174,32 @@ public class Player extends Creature implements IUpdateable {
      * @param invulnerable true to make the player invulnerable
      */
     public void setInvulnerable(boolean invulnerable) { isInvulnerable = invulnerable; }
+
+    /**
+     * Returns the existing player instance.
+     * Used for testing to check if an instance exists.
+     *
+     * @return the current {@link Player} instance, or null if not yet initialized
+     */
+    public static Player getInstance() {
+        return instance;
+    }
+
+    /**
+     * Checks if the player is currently invisible.
+     *
+     * @return true if the Invisibility power-up is active, false otherwise.
+     */
+    public boolean isInvisible() {
+        return this.isInvisible;
+    }
+
+    /**
+     * Checks if the player is currently holding an Alien Charm.
+     *
+     * @return true if the player has an Alien Charm, false otherwise.
+     */
+    public boolean hasAlienCharm() {
+        return this.hasAlienCharm;
+    }
 }
