@@ -1,6 +1,5 @@
 package ca.sfu.cmpt276.fall2025.team14.model.entities;
 
-import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.utils.VisionAttacher;
 import de.gurkenlabs.litiengine.Direction;
 import de.gurkenlabs.litiengine.Game;
@@ -22,7 +21,7 @@ import static de.gurkenlabs.litiengine.Align.CENTER;
  *
  * <p>
  * The turret can rotate back and forth between a minimum and maximum angle.
- * If the player is caught, a collision with the {@link Player} occurs and the game restarts via {@link GameLogic#restartLevel()}.
+ * If the player is caught, a collision with the {@link Player} occurs and the game restarts.
  * </p>
  *
  */
@@ -36,23 +35,23 @@ public class Turret extends Enemy {
      */
     private final Vision vision;
     // Rotation config (UP-based degrees)
-    private static final double DEFAULT_DEG_PER_SEC = 30;
+    private final double DEFAULT_DEG_PER_SEC = 30;
     private double degPerSec = DEFAULT_DEG_PER_SEC;
     private double minRotation = 1;
     private double maxRotation = 360;
     private boolean clockwise = true;
     private Direction lastDir = Direction.UP;
-    private double hysteresisDeg = 12.0;
+    private final double HYSTERESIS_DEG = 12.0;
 
     // Runtime state
     private double currentDegree = minRotation;
 
     // LOS rays
-    private static final double EDGE_OFFSET_DEG = 14.0;
-    private static final double LOS_LEN = 10.0 + 32.0;
-    private final Line2D.Double losCenter = new Line2D.Double();
-    private final Line2D.Double losLeft = new Line2D.Double();
-    private final Line2D.Double losRight = new Line2D.Double();
+    private final double EDGE_OFFSET_DEG = 14.0;
+    private final double LOS_LENGTH = 10.0 + 32.0;
+    private Line2D.Double losCenterRay = new Line2D.Double();
+    private Line2D.Double losLeftRay = new Line2D.Double();
+    private Line2D.Double losRightRay = new Line2D.Double();
 
     /**
      * Constructs a new {@code Turret} and attaches a vision to it.
@@ -69,55 +68,55 @@ public class Turret extends Enemy {
         // Frame-rate independent sweep on a linear axis
         final double dt = Game.loop().getDeltaTime() / 1000.0;
         double step = degPerSec * dt * (clockwise ? +1.0 : -1.0);
-        double next = currentDegree + step;
-        if (next > maxRotation) {
-            double o = next - maxRotation;
-            next = maxRotation - o;
+        double nextAngle = currentDegree + step;
+        if (nextAngle > maxRotation) {
+            double overshoot = nextAngle - maxRotation;
+            nextAngle = maxRotation - overshoot;
             clockwise = false;
         }
-        if (next < minRotation) {
-            double o = minRotation - next;
-            next = minRotation + o;
+        if (nextAngle < minRotation) {
+            double overshoot = minRotation - nextAngle;
+            nextAngle = minRotation + overshoot;
             clockwise = true;
         }
-        currentDegree = next;
+        currentDegree = nextAngle;
         // Sync vision sprite to current rotation
         VisionAttacher.syncTurretVision(this, vision, currentDegree);
         // Calculate base degree rotation for rays
-        final Point2D c = this.getCenter();
+        final Point2D center = this.getCenter();
         final double theta = Math.toRadians(currentDegree - 90.0);
-        final double ux = Math.cos(theta), uy = Math.sin(theta);
-        final double off = Math.toRadians(EDGE_OFFSET_DEG);
+        final double directionX = Math.cos(theta), directionY = Math.sin(theta);
+        final double edgeOffsetRad = Math.toRadians(EDGE_OFFSET_DEG);
         // center ray
-        final double sx = c.getX(), sy = c.getY();
-        double ex = sx + ux * LOS_LEN, ey = sy + uy * LOS_LEN;
-        losCenter.setLine(sx, sy, ex, ey);
+        final double centerStartX = center.getX(), centerStartY = center.getY();
+        double centerEndX = centerStartX + directionX * LOS_LENGTH, centerEndY = centerStartY + directionY * LOS_LENGTH;
+        losCenterRay.setLine(centerStartX, centerStartY, centerEndX, centerEndY);
         // left edge (+14°)
-        double uxL = Math.cos(theta + off), uyL = Math.sin(theta + off);
-        double exL = sx + uxL * LOS_LEN, eyL = sy + uyL * LOS_LEN;
-        losLeft.setLine(sx, sy, exL, eyL);
+        double leftDirX = Math.cos(theta + edgeOffsetRad), leftDirY = Math.sin(theta + edgeOffsetRad);
+        double leftEndX = centerStartX + leftDirX * LOS_LENGTH, leftEndY = centerStartY + leftDirY * LOS_LENGTH;
+        losLeftRay.setLine(centerStartX, centerStartY, leftEndX, leftEndY);
         // right edge (-14°)
-        double uxR = Math.cos(theta - off), uyR = Math.sin(theta - off);
-        double exR = sx + uxR * LOS_LEN, eyR = sy + uyR * LOS_LEN;
-        losRight.setLine(sx, sy, exR, eyR);
+        double rightDirX = Math.cos(theta - edgeOffsetRad), rightDirY = Math.sin(theta - edgeOffsetRad);
+        double rightEndX = centerStartX + rightDirX * LOS_LENGTH, rightEndY = centerStartY + rightDirY * LOS_LENGTH;
+        losRightRay.setLine(centerStartX, centerStartY, rightEndX, rightEndY);
         // Set sprite rotation based on degree
         setDirection();
     }
 
     private void setDirection() {
         // Normalize degrees
-        double deg = currentDegree;
-        while (deg < 0) deg += 360.0;
-        while (deg >= 360.0) deg -= 360.0;
+        double normalizedDeg = currentDegree;
+        while (normalizedDeg < 0) normalizedDeg += 360.0;
+        while (normalizedDeg >= 360.0) normalizedDeg -= 360.0;
         // Quadrants
-        final double h = hysteresisDeg;
+        final double h = HYSTERESIS_DEG;
         final double U_R = 45.0, R_D = 135.0, D_L = 225.0, L_U = 315.0;
         // Get direction
         Direction next = lastDir;
-        final boolean inRIGHT = (deg >= U_R + h && deg < R_D - h);
-        final boolean inDOWN = (deg >= R_D + h && deg < D_L - h);
-        final boolean inLEFT = (deg >= D_L + h && deg < L_U - h);
-        final boolean inUP = (deg >= L_U + h || deg <= U_R - h);
+        final boolean inRIGHT = (normalizedDeg >= U_R + h && normalizedDeg < R_D - h);
+        final boolean inDOWN = (normalizedDeg >= R_D + h && normalizedDeg < D_L - h);
+        final boolean inLEFT = (normalizedDeg >= D_L + h && normalizedDeg < L_U - h);
+        final boolean inUP = (normalizedDeg >= L_U + h || normalizedDeg <= U_R - h);
         switch (lastDir) {
             case UP -> next = inRIGHT ? Direction.RIGHT : inLEFT ? Direction.LEFT : Direction.UP;
             case RIGHT -> next = inDOWN ? Direction.DOWN : inUP ? Direction.UP : Direction.RIGHT;
@@ -142,10 +141,10 @@ public class Turret extends Enemy {
     @Override
     public boolean playerInLos() {
         Rectangle2D playerCB = Player.instance().getCollisionBox();
-        return losCenter.intersects(playerCB) || losLeft.intersects(playerCB) || losRight.intersects(playerCB);
+        return losCenterRay.intersects(playerCB) || losLeftRay.intersects(playerCB) || losRightRay.intersects(playerCB);
     }
 
-    public static double getDefaultDegPerSec() {
+    public double getDefaultDegPerSec() {
         return DEFAULT_DEG_PER_SEC;
     }
 
@@ -154,7 +153,7 @@ public class Turret extends Enemy {
     }
 
     public Line2D.Double getLosCenter() {
-        return losCenter;
+        return losCenterRay;
     }
 
     public double getDegPerSec() {
