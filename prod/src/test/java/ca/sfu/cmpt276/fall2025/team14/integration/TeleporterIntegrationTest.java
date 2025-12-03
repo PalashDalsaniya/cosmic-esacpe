@@ -4,6 +4,7 @@ import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Teleporter;
+import ca.sfu.cmpt276.fall2025.team14.model.CollisionManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -46,7 +47,7 @@ public class TeleporterIntegrationTest extends IntegrationTestBase {
         player.setLocation(teleporter.getX(), teleporter.getY());
 
         // trigger collision
-        GameLogic.testHandleCollisions();
+        CollisionManager.handleCollisions();
 
         try {
             Thread.sleep(200); // Wait 200ms for the loop to catch up

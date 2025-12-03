@@ -2,6 +2,7 @@ package ca.sfu.cmpt276.fall2025.team14.integration;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.AlienCharm;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
@@ -42,7 +43,7 @@ public class AlienCharmIntegrationTest extends IntegrationTestBase {
 
         // player gets alien charm
         AlienCharm charm = new AlienCharm();
-        GameLogic.TestApplyPowerup(charm);
+        PowerupsManager.TestApplyPowerup(charm);
         assertTrue(player.hasAlienCharm());
 
         // collision with charm - player should not be caught

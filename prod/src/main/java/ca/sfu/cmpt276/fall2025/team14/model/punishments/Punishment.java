@@ -2,6 +2,7 @@ package ca.sfu.cmpt276.fall2025.team14.model.punishments;
 
 import de.gurkenlabs.litiengine.IUpdateable;
 import de.gurkenlabs.litiengine.entities.Prop;
+import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
 
 /**
  * Represents a punishable environmental object that updates over time

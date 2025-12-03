@@ -140,7 +140,6 @@ public class PowerupsManager {
     }
 
     public static void TestApplyPowerup(Powerup pu) {
-
         applyPowerUpEffect(pu);
     }
 

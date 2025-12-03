@@ -6,6 +6,7 @@ import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.Timestop;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Turret;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -45,8 +46,8 @@ public class TimestopIntegrationTest extends IntegrationTestBase {
 
         // collect timestop power-up
         Timestop timestop = new Timestop();
-        GameLogic.TestApplyPowerup(timestop);
-        assertTrue(GameLogic.isTimeStopped());
+        PowerupsManager.TestApplyPowerup(timestop);
+        assertTrue(PowerupsManager.isTimeStopped());
 
         // update enemies again - they should not move (same positions)
         alien.update();
@@ -59,6 +60,6 @@ public class TimestopIntegrationTest extends IntegrationTestBase {
         assertEquals(turretY, turret.getY(), "Turret Y position should not change during timestop");
 
         // reset
-        GameLogic.setTimeStopped(false);
+        PowerupsManager.setTimeStopped(false);
     }
 }

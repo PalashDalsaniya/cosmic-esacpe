@@ -3,6 +3,7 @@ package ca.sfu.cmpt276.fall2025.team14.unit;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.AlienCharm;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
 import org.junit.jupiter.api.Test;
 
@@ -18,7 +19,7 @@ public class PowerupTest {
 
         // Alien Charm
         Powerup charm = new AlienCharm();
-        GameLogic.TestApplyPowerup(charm);
+        PowerupsManager.TestApplyPowerup(charm);
         assertTrue(player.hasAlienCharm());
 
         // TimeStop
@@ -26,22 +27,22 @@ public class PowerupTest {
             @Override
             public PowerUpType getType() { return PowerUpType.TIMESTOP; }
         };
-        GameLogic.TestApplyPowerup(timeStop);
-        assertTrue(GameLogic.isTimeStopped());
+        PowerupsManager.TestApplyPowerup(timeStop);
+        assertTrue(PowerupsManager.isTimeStopped());
 
         // Jetpack
         Powerup jetpack = new Powerup("jetpack") {
             @Override
             public PowerUpType getType() { return PowerUpType.JETPACK; }
         };
-        GameLogic.TestApplyPowerup(jetpack);
+        PowerupsManager.TestApplyPowerup(jetpack);
 
         // Invisibility
         Powerup invis = new Powerup("invis") {
             @Override
             public PowerUpType getType() { return PowerUpType.INVISIBILITY; }
         };
-        GameLogic.TestApplyPowerup(invis);
+        PowerupsManager.TestApplyPowerup(invis);
         assertTrue(player.isInvisible());
     }
 
@@ -52,7 +53,7 @@ public class PowerupTest {
             @Override
             public PowerUpType getType() { return null; }
         };
-        GameLogic.TestApplyPowerup(unknown); // should not throw
+        PowerupsManager.TestApplyPowerup(unknown); // should not throw
     }
 
     // minimal concrete subclass for testing abstract Powerup

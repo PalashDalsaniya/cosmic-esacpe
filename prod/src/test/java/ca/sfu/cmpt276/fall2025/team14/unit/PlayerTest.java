@@ -3,6 +3,7 @@ package ca.sfu.cmpt276.fall2025.team14.unit;
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.CollisionManager;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -23,17 +24,17 @@ public class PlayerTest extends IntegrationTestBase {
 
         // Invisible player
         p.setInvisible(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         p.setInvisible(false);
 
         // Invulnerable player
         p.setInvulnerable(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         p.setInvulnerable(false);
 
         // Alien Charm
         p.setHasAlienCharm(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         assertFalse(p.hasAlienCharm()); // charm reset
     }
 
@@ -43,17 +44,17 @@ public class PlayerTest extends IntegrationTestBase {
 
         // Invisible
         p.setInvisible(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         p.setInvisible(false);
 
         // Invulnerable
         p.setInvulnerable(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         p.setInvulnerable(false);
 
         // Alien Charm multiple calls
         p.setHasAlienCharm(true);
-        assertTrue(GameLogic.testIsPlayerProtected());
+        assertTrue(CollisionManager.testIsPlayerProtected());
         assertFalse(p.hasAlienCharm()); // charm reset
     }
 

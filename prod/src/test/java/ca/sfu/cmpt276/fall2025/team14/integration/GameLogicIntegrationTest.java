@@ -2,6 +2,7 @@ package ca.sfu.cmpt276.fall2025.team14.integration;
 
 import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
+import ca.sfu.cmpt276.fall2025.team14.model.CollisionManager;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import org.junit.jupiter.api.Test;
@@ -41,7 +42,7 @@ public class GameLogicIntegrationTest extends IntegrationTestBase {
         player.setLocation(200, 200); // same position as enemy
 
         int initialLevel = GameLogic.getCurrentLevelIndex();
-        GameLogic.testHandleCollisions();
+        CollisionManager.handleCollisions();
 
         // collision should trigger level restart
         assertEquals(initialLevel, GameLogic.getCurrentLevelIndex());

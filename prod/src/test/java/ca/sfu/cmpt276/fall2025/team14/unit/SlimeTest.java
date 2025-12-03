@@ -5,6 +5,7 @@ import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Punishment;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Slime;
+import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -44,10 +45,10 @@ public class SlimeTest extends IntegrationTestBase {
         Slime slime = new Slime();
 
         float defaultSpeed = p.getVelocity().getBase(); // read actual default
-        GameLogic.TestApplyPunishment(slime);
+        PunishmentsManager.TestApplyPunishment(slime);
 
         // player should be slowed
         assertEquals(20, p.getVelocity().getBase().intValue());;
-        assertTrue(GameLogic.isInSlime());
+        assertTrue(PunishmentsManager.isInSlime());
     }
 }

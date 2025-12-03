@@ -4,6 +4,7 @@ import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.Timestop;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
@@ -24,16 +25,16 @@ public class TimestopTest extends IntegrationTestBase {
     @Test
     public void testTimestop() {
         // timestop should not be active initially
-        assertFalse(GameLogic.isTimeStopped());
+        assertFalse(PowerupsManager.isTimeStopped());
 
         Timestop timestop = new Timestop();
-        GameLogic.TestApplyPowerup(timestop);
+        PowerupsManager.TestApplyPowerup(timestop);
 
         // should be active
-        assertTrue(GameLogic.isTimeStopped());
+        assertTrue(PowerupsManager.isTimeStopped());
 
         // deactivate
-        GameLogic.setTimeStopped(false);
-        assertFalse(GameLogic.isTimeStopped());
+        PowerupsManager.setTimeStopped(false);
+        assertFalse(PowerupsManager.isTimeStopped());
     }
 }

@@ -4,6 +4,7 @@ import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Button;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.LaserButton;
+import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Lasers;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,7 @@ public class LasersTest extends IntegrationTestBase {
         Lasers laser = new Lasers();
 
         // apply punishment
-        GameLogic.TestApplyPunishment(laser);
+        PunishmentsManager.TestApplyPunishment(laser);
 
         GameLogic.testRestartLevel();
     }

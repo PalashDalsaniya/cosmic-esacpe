@@ -5,6 +5,7 @@ import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Alien;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.Invisibility;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Player;
+import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -43,7 +44,7 @@ public class InvisibilityIntegrationTest extends IntegrationTestBase {
 
         // apply invisibility powerup
         Invisibility invis = new Invisibility();
-        GameLogic.TestApplyPowerup(invis);
+        PowerupsManager.TestApplyPowerup(invis);
         assertTrue(player.isInvisible());
 
         // check alien detection with mocked LOS

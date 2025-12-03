@@ -144,6 +144,4 @@ public  class CollisionManager {
     public static void testCollisionHelper(IEntity entity) {
         collisionHelper(entity);
     }
-
-    public static void testHandleCollisions() { handleCollisions(); }
 }
