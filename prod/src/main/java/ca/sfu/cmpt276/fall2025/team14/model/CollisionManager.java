@@ -59,46 +59,63 @@ public  class CollisionManager {
      * @param entity the entity colliding with the player
      */
     private static void collisionHelper(IEntity entity) {
-        // Button
         if (entity instanceof Button) {
-            if (!((Button) entity).isPressed()) {
-                ((Button) entity).pressButton();
-                Game.audio().playSound("button").setVolume(0.5f);
-            }
+            buttonCollision((Button) entity);
+        } else if (entity instanceof Teleporter) {
+            teleporterCollision((Teleporter) entity);
+        } else if (entity instanceof Crystal) {
+            crystalCollision((Crystal) entity);
+        } else if (entity instanceof Powerup) {
+            powerupCollision((Powerup) entity);
+        } else if (entity instanceof Punishment) {
+            punishmentCollision((Punishment) entity);
         }
-        // Teleporter (only activated when all crystals collected)
-        if (entity instanceof Teleporter) {
-            // teleporter will open only if player collides and all crystals are collected
-            if (GameLogic.getRemainingCrystals() == 0 && GameLogic.getState() == GameLogic.GameState.INGAME) {
-                Game.loop().perform(1, () -> {
-                    int nextLevel = GameLogic.getCurrentLevelIndex() + 1;
-                    GameLogic.setCurrentLevelIndex(nextLevel);
-                    if (GameLogic.getCurrentLevelIndex() >= GameLogic.getLevelCount()) {
-                        return;
-                    }
-                    GameLogic.loadLevel();
-                    Game.audio().playSound("level-up").setVolume(0.5f);
-                });
-            }
+    }
+
+    // button
+    private static void buttonCollision(Button button) {
+        if (!button.isPressed()) {
+            button.pressButton();
+            Game.audio().playSound("button").setVolume(0.5f);
         }
-        // Crystals
-        if (entity instanceof Crystal) {
-            Game.audio().playSound("crystal-pickup").setVolume(0.5f);
-            Game.world().environment().remove(entity);
-            GameLogic.setRemainingCrystals(
-                    Game.world().environment().getEntities(Crystal.class).size()
-            );
+    }
+
+    // teleporter
+    private static void teleporterCollision(Teleporter teleporter) {
+        // teleporter will open only if player collides and all crystals are collected
+        if (GameLogic.getRemainingCrystals() == 0 &&
+                GameLogic.getState() == GameLogic.GameState.INGAME) {
+            Game.loop().perform(1, () -> {
+                int nextLevel = GameLogic.getCurrentLevelIndex() + 1;
+                GameLogic.setCurrentLevelIndex(nextLevel);
+                if (GameLogic.getCurrentLevelIndex() >= GameLogic.getLevelCount()) {
+                    return;
+                }
+                GameLogic.loadLevel();
+                Game.audio().playSound("level-up").setVolume(0.5f);
+            });
         }
-        // Powerups
-        if (entity instanceof Powerup) {
-            PowerupsManager.applyPowerUpEffect((Powerup)  entity);
-            // Remove the powerup from the world after it's collected
-            Game.world().environment().remove(entity);
-        }
-        // Punishments
-        if (entity instanceof Punishment) {
-            PunishmentsManager.applyPunishmentEffect((Punishment) entity);
-        }
+    }
+
+    // crystal
+    private static void crystalCollision(Crystal crystal) {
+        Game.audio().playSound("crystal-pickup").setVolume(0.5f);
+        Game.world().environment().remove(crystal);
+        GameLogic.setRemainingCrystals(
+                Game.world().environment().getEntities(Crystal.class).size()
+        );
+    }
+
+    // powerups
+    private static void powerupCollision(Powerup powerup) {
+        PowerupsManager.applyPowerUpEffect(powerup);
+        // Remove the powerup from the world after it's collected
+        Game.world().environment().remove(powerup);
+    }
+
+    // punishments
+    private static void punishmentCollision(Punishment punishment) {
+        PunishmentsManager.applyPunishmentEffect(punishment);
     }
 
     /**
