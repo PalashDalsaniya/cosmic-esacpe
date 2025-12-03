@@ -1,5 +1,6 @@
 package ca.sfu.cmpt276.fall2025.team14.unit;
 
+import ca.sfu.cmpt276.fall2025.team14.IntegrationTestBase;
 import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Button;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Crystal;
@@ -14,13 +15,14 @@ import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
-public class GameLogicTest {
+public class GameLogicTest extends IntegrationTestBase {
 
     @Test
     public void testCollisionHelper() {
 
         // button
         Button button = new LaserButton();
+        button.setName("button-laser1");
         CollisionManager.testCollisionHelper(button); // first press
         CollisionManager.testCollisionHelper(button); // already pressed branch
 
@@ -58,7 +60,9 @@ public class GameLogicTest {
     public void testCollisionHelperDoesNotThrow() {
 
         assertDoesNotThrow(() -> {
-            CollisionManager.testCollisionHelper(new LaserButton());
+            LaserButton button = new LaserButton();
+            button.setName("button-laser1");
+            CollisionManager.testCollisionHelper(button);
             CollisionManager.testCollisionHelper(new Crystal());
             CollisionManager.testCollisionHelper(new Jetpack());
             CollisionManager.testCollisionHelper(new Slime());

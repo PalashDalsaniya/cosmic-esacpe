@@ -1,8 +1,6 @@
 package ca.sfu.cmpt276.fall2025.team14.model.punishments;
 
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Button;
-import ca.sfu.cmpt276.fall2025.team14.utils.ButtonAttacher;
-import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.entities.AnimationInfo;
 
 /**
@@ -13,7 +11,6 @@ import de.gurkenlabs.litiengine.entities.AnimationInfo;
 @AnimationInfo(spritePrefix = "prop-lasers")
 public class Lasers extends Punishment{
 
-    private Button button;
     private boolean active = true; // track laser state
 
     /**
@@ -39,31 +36,7 @@ public class Lasers extends Punishment{
      * When the button is pressed, the lasers remove themselves from the environment.
      */
     @Override
-    public void update() {
-        // Attaching button in update
-        if (button == null) {
-            button = ButtonAttacher.attach(this);
-        }
-        // Remove from environment once button is pressed
-        if (button.isPressed()) {
-            Game.world().environment().remove(this);
-            active = false; // mark inactive - for tests
-        }
-    }
-
-    /**
-     * Returns the button associated with this laser hazard.
-     *
-     * @return the attached {@link Button}
-     */
-    public Button getButton() {
-        return button;
-    }
-
-    //getters for testing
-    public void setButton(Button button) {
-        this.button = button;
-    }
+    public void update() { }
 
     public boolean isActive() {
         return active;
