@@ -304,6 +304,29 @@ public final class GameLogic {
         loadLevel();
     }
 
+    /**
+     * Attempts to progress to the next level.
+     * Only succeeds if all crystals are collected and game is in progress.
+     *
+     * @return true if level progression started, false otherwise
+     */
+    public static boolean nextLevel() {
+        if (getRemainingCrystals() != 0 || STATE != GameState.INGAME) {
+            return false;
+        }
+
+        Game.loop().perform(1, () -> {
+            currentLevelIndex++;
+            if (currentLevelIndex >= LEVELS.size()) {
+                return;
+            }
+            loadLevel();
+            Game.audio().playSound("level-up").setVolume(0.5f);
+        });
+
+        return true;
+    }
+
     // ----------- Getters & Setters -----------
     // HELPERS
 

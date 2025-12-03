@@ -81,19 +81,7 @@ public  class CollisionManager {
 
     // teleporter
     private static void teleporterCollision(Teleporter teleporter) {
-        // teleporter will open only if player collides and all crystals are collected
-        if (GameLogic.getRemainingCrystals() == 0 &&
-                GameLogic.getState() == GameLogic.GameState.INGAME) {
-            Game.loop().perform(1, () -> {
-                int nextLevel = GameLogic.getCurrentLevelIndex() + 1;
-                GameLogic.setCurrentLevelIndex(nextLevel);
-                if (GameLogic.getCurrentLevelIndex() >= GameLogic.getLevelCount()) {
-                    return;
-                }
-                GameLogic.loadLevel();
-                Game.audio().playSound("level-up").setVolume(0.5f);
-            });
-        }
+       GameLogic.nextLevel();
     }
 
     // crystal
