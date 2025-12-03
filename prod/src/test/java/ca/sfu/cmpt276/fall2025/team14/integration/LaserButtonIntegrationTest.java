@@ -16,7 +16,6 @@ public class LaserButtonIntegrationTest extends IntegrationTestBase {
         // create laser and button manually
         LaserButton button = new LaserButton();
         Lasers laser = new Lasers();
-        laser.setButton(button);
 
         // initially button is unpressed and laser is active
         assertFalse(button.isPressed());

@@ -38,12 +38,8 @@ public class DoorAnimationController extends PropAnimationController<Door> {
     public BufferedImage getCurrentImage() {
         BufferedImage image;
         Door d = this.getEntity();
-        // default to closed
-        if(d.getButton() == null) {
-            return image = Resources.spritesheets().get("prop-door_closed").getImage();
-        }
         // Set sprite based on state
-        if (!d.getButton().isPressed()) {
+        if (!d.isOpen()) {
             // Set animation to closed
             image = Resources.spritesheets().get("prop-door_closed").getImage();
         } else {

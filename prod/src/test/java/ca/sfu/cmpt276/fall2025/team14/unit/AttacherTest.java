@@ -2,7 +2,7 @@ package ca.sfu.cmpt276.fall2025.team14.unit;
 
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Turret;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.Vision;
-import ca.sfu.cmpt276.fall2025.team14.utils.ButtonAttacher;
+import ca.sfu.cmpt276.fall2025.team14.utils.ButtonListener;
 import ca.sfu.cmpt276.fall2025.team14.utils.VisionAttacher;
 import de.gurkenlabs.litiengine.entities.Creature;
 import de.gurkenlabs.litiengine.entities.Prop;
@@ -27,13 +27,5 @@ public class AttacherTest {
 
         // sync turret vision (safe with dummy values)
         assertDoesNotThrow(() -> VisionAttacher.syncTurretVision(dummyEnemy, dummyVision, 45.0));
-    }
-
-    // -------- ButtonAttacher --------
-    @Test
-    void testButtonAttacherStaticAttach() {
-        Prop dummyProp = new Prop("test");
-        // attach returns a Button (might be null if not in environment, that's fine)
-        assertDoesNotThrow(() -> ButtonAttacher.attach(dummyProp));
     }
 }

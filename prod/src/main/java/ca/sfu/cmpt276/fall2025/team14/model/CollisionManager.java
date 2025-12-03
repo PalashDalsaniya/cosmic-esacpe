@@ -3,11 +3,9 @@ package ca.sfu.cmpt276.fall2025.team14.model;
 import ca.sfu.cmpt276.fall2025.team14.model.entities.*;
 import ca.sfu.cmpt276.fall2025.team14.model.powerups.Powerup;
 import ca.sfu.cmpt276.fall2025.team14.model.punishments.Punishment;
+import ca.sfu.cmpt276.fall2025.team14.utils.ButtonListener;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.entities.IEntity;
-import ca.sfu.cmpt276.fall2025.team14.model.PowerupsManager;
-import ca.sfu.cmpt276.fall2025.team14.model.PunishmentsManager;
-import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 
 public  class CollisionManager {
 
@@ -62,7 +60,7 @@ public  class CollisionManager {
         // Button
         if (entity instanceof Button) {
             if (!((Button) entity).isPressed()) {
-                ((Button) entity).pressButton();
+                ButtonListener.pressButton((Button) entity);
                 Game.audio().playSound("button").setVolume(0.5f);
             }
         }

@@ -1,7 +1,6 @@
 package ca.sfu.cmpt276.fall2025.team14.model.entities;
 
 import ca.sfu.cmpt276.fall2025.team14.model.controllers.DoorAnimationController;
-import ca.sfu.cmpt276.fall2025.team14.utils.ButtonAttacher;
 import de.gurkenlabs.litiengine.IUpdateable;
 import de.gurkenlabs.litiengine.entities.AnimationInfo;
 import de.gurkenlabs.litiengine.entities.Prop;
@@ -16,7 +15,6 @@ import de.gurkenlabs.litiengine.graphics.animation.IEntityAnimationController;
 public class Door extends Prop implements IUpdateable {
 
     private boolean isOpen = false;
-    private Button button;
 
     /**
      * Constructs a new Door with collision enabled by default so that it blocks the player.
@@ -31,12 +29,7 @@ public class Door extends Prop implements IUpdateable {
      * Automatically attaches the corresponding button when first updated.
      */
     @Override
-    public void update() {
-        // Attaching button in update
-        if (button == null) {
-            button = ButtonAttacher.attach(this);
-        }
-    }
+    public void update() { }
 
     /**
      * Creates the animation controller that manages the door's animations,
@@ -77,16 +70,5 @@ public class Door extends Prop implements IUpdateable {
             isOpen = false;
             this.setCollision(true); // block player
         }
-    }
-
-    /**
-     * Returns the button associated with this door, if any.
-     *
-     * @return the linked {@link Button}, or null if not yet attached
-     */
-    public Button getButton() { return button; }
-
-    public void setButton(Button b) {
-        this.button = b;
     }
 }

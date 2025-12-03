@@ -19,7 +19,6 @@ public class DoorAnimationControllerTest {
 
         // link button unpressed
         Button b = new Button("button");
-        d.setButton(b);
         b.releaseButton();
         assertDoesNotThrow(() -> controller.getCurrentImage());
 

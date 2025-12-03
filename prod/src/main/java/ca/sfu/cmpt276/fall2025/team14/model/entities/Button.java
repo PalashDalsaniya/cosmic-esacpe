@@ -13,7 +13,6 @@ import de.gurkenlabs.litiengine.graphics.animation.IEntityAnimationController;
 public class Button extends Prop implements IUpdateable {
 
     private boolean isPressed = false;
-    private Door linkedDoor; // added for unit tests
 
     /**
      * Constructs a new Button using the specified spritesheet name.
@@ -36,25 +35,12 @@ public class Button extends Prop implements IUpdateable {
     }
 
     /**
-     * Links this button to a door, typically for unit testing.
-     *
-     * @param door the door to associate with this button
-     */
-    public void setLinkedDoor(Door door) {
-        this.linkedDoor = door;
-    }
-
-    /**
      * Presses the button, disables its collision,
      * and opens the linked door if one is set.
      */
     public void pressButton() {
         isPressed = true;
         setCollision(false);
-
-        if (linkedDoor != null) {
-            linkedDoor.open();
-        }
     }
 
     /**
@@ -63,12 +49,6 @@ public class Button extends Prop implements IUpdateable {
      */
     public void releaseButton() {
         isPressed = false;
-        if (linkedDoor != null) {
-            linkedDoor.close();
-        }
-        if (linkedDoor != null) {
-            linkedDoor.open();
-        }
     }
 
     public boolean isPressed() {
