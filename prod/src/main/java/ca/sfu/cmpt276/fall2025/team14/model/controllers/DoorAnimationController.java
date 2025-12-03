@@ -44,7 +44,7 @@ public class DoorAnimationController extends PropAnimationController<Door> {
             image = Resources.spritesheets().get("prop-door_closed").getImage();
         } else {
             // Increment step
-            tickIncrement += Game.loop().getDeltaTime();;
+            tickIncrement += Game.loop().getDeltaTime();
             // Get each individual frame in animation and return
             if (tickIncrement % FRAME_DURATION == 0) {
                 // Increment index of sprite sheet every 12 frames

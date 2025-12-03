@@ -4,7 +4,6 @@ import ca.sfu.cmpt276.fall2025.team14.model.GameLogic;
 import ca.sfu.cmpt276.fall2025.team14.screens.gui.MenuButton;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.IUpdateable;
-import de.gurkenlabs.litiengine.graphics.ImageRenderer;
 import de.gurkenlabs.litiengine.gui.screens.GameScreen;
 import de.gurkenlabs.litiengine.input.Input;
 import de.gurkenlabs.litiengine.resources.Resources;
@@ -21,28 +20,12 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
     //Screen name
     /** Internal screen identifier name. */
     public final String NAME = "MAIN-MENU";
-    // Scrolling background index
-    /** Index of the currently displayed scrolling background frame. */
-    private int bgIndex = 0;
 
     // Buttons
     /** Play button displayed in the main menu. */
     private MenuButton playButton;
     /** Exit button displayed in the main menu. */
     private MenuButton exitButton;
-
-    // --- Caches to avoid per-frame allocations & scaling  ---
-    /** Cached previously used screen dimensions for background scaling. */
-    private int lastWBg = -1, lastHBg = -1, lastBgIndex = -1;
-    
-    /** Base and scaled versions of the background. */
-    private BufferedImage bgBase, bgScaled;
-    
-    /** Cached logo scaling values. */
-    private int lastWLogo = -1, lastHLogo = -1;
-    private boolean lastShowTitle = true;
-    private BufferedImage logoBase, logoScaled;
-    private int logoScaledW, logoScaledH, xMargin;
 
     // --- Transition State ---
     /** Whether the screen is showing the title rather than the menu. */
@@ -67,7 +50,6 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         super("MAIN-MENU");
     }
 
-
     /**
      * Initializes the menu buttons and base logo image.
      */    
@@ -79,8 +61,6 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         this.exitButton = new MenuButton(0, 0, 0, 0, "Exit");
         this.getComponents().add(playButton);
         this.getComponents().add(exitButton);
-        // load base logo
-        this.logoBase = Resources.spritesheets().get("logo.png").getImage();
     }
 
     /**
@@ -121,21 +101,10 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         Dimension d = getScreenSize();
         int w = d.width;
         int h = d.height;
-        // Re-scale on resolution change
-        if (w != lastWBg || h != lastHBg || bgIndex != lastBgIndex) {
-            lastWBg = w; lastHBg = h; lastBgIndex = bgIndex;
-            bgBase = Resources.spritesheets().get("scrolling_bg.png").getSprite(bgIndex);
-            bgScaled = new BufferedImage(w, h, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D g2 = bgScaled.createGraphics();
-            g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            g2.drawImage(bgBase, 0, 0, w, h, null);
-            g2.dispose();
-        }
         // Draw background
-        g.drawImage(bgScaled, 0, 0, null);
+        BackgroundRenderer.renderScrollingBG(g);
         // Background overlay to darken
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, w, h);
+        OverlayRenderer.backgroundOverlay(g);
         // Title menu/main menu
         if (showTitle) {
             showTitle(g);
@@ -157,16 +126,12 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         }
     }
 
-
     /**
      * Updates the animated background and manages the timing of
      * the screen transition between the title and main menu.
      */
     @Override
     public void update() {
-        if (Game.loop().getTicks() % 4 == 0) {
-            bgIndex = (bgIndex + 1) % 320;
-        }
         if (transitioning) {
             transMs += Game.loop().getDeltaTime(); // ms
             // Halfway through flash, switch to main menu so it appears under the fade-out
@@ -183,7 +148,6 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         }
     }
 
-
     /**
      * Detaches the menu's update loop when suspended.
      */
@@ -192,7 +156,6 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         super.suspend();
         Game.loop().detach(this);
     }
-
 
     /**
      * Starts the game by fading out the menu, switching screens,
@@ -224,21 +187,6 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
     }
 
     // helper
-    private void rescaleLogo(int w, int h) {
-        int baseW = logoBase.getWidth();
-        int baseH = logoBase.getHeight();
-
-        logoScaledW = (baseW * w) / 1920;
-        logoScaledH = (baseH * h) / 1080;
-
-        logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
-        Graphics2D g2 = logoScaled.createGraphics();
-        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-        g2.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
-        g2.dispose();
-    }
-
-    // helper
     private Dimension getScreenSize() {
         var res = Game.window().getResolution();
         return new Dimension((int) res.getWidth(), (int) res.getHeight());
@@ -254,27 +202,17 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         // Disable buttons
         playButton.setVisible(false);
         exitButton.setVisible(false);
-
         // Set width and height based on current window size
         Dimension d = getScreenSize();
         int w = d.width;
-        int h = d.height;
-
-        // --- Logo cache ---
-        if (w != lastWLogo || h != lastHLogo || lastShowTitle != true) {
-            lastWLogo = w; lastHLogo = h; lastShowTitle = true;
-            rescaleLogo(w, h); // using helper
-        }
-        // Center logo
-        int cx = w / 2 - logoScaledW / 2;
-        int cy = logoScaledH / 3;
-
-        ImageRenderer.render(g, logoScaled, cx, cy);
-
+        int h =  d.height;
+        // Draw logo
+        BufferedImage logo = LogoRenderer.renderCenterLogo(g);
         // Calculate font size based on default of 1920x1080
         double s  = Math.min(w / 1920.0, h / 1080.0);
         float pt  = Math.max(8f, (float) (100f * s));
-
+        // Get text placement based on logo
+        int cy = logo.getHeight() / 3;
         // Set scaling font under logo
         String startText = "Press any key to continue";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -284,12 +222,10 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         int textH = fm.getAscent();
         int padY  = (int) Math.round(32 * s);
         int tx = w / 2 - textW / 2;
-        int ty = cy + logoScaledH + padY + textH;
-
+        int ty = cy + logo.getHeight() + padY + textH;
         // Animate text to flash
         int period = 120;        // total ticks in a cycle
         int onWindow = 90;       // ticks to stay visible
-
         int t = (int) (Game.loop().getTicks() % period);
         if (t < onWindow) {
             g.setColor(new Color(2, 34, 75, 255));
@@ -306,24 +242,14 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
      * @param g the graphics context used for drawing
      */
     private void showMenu(Graphics2D g) {
-
-        // Set width and height based on current window size
-        Dimension d = getScreenSize();
-        int w = d.width;
-        int h = d.height;
-
-        // --- Logo cache ---
-        if (w != lastWLogo || h != lastHLogo || lastShowTitle != false) {
-            lastWLogo = w; lastHLogo = h; lastShowTitle = false;
-            rescaleLogo(w, h); // using helper
-        }
-        // Draw Menu logo
-        ImageRenderer.render(g, logoScaled, xMargin, 0);
+        // Logo
+        BufferedImage logo = LogoRenderer.renderMenuLogo(g);
         // Buttons
+        int xMargin = 20;
         playButton.setVisible(true);
         exitButton.setVisible(true);
-        playButton.setLocation(xMargin, logoScaledH);
-        exitButton.setLocation(xMargin, logoScaledH + exitButton.getHeight());
+        playButton.setLocation(xMargin, logo.getHeight());
+        exitButton.setLocation(xMargin, logo.getHeight() + exitButton.getHeight());
         playButton.render(g);
         exitButton.render(g);
     }

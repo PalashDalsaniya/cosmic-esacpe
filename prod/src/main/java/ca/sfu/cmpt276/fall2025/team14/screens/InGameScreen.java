@@ -6,6 +6,7 @@ import ca.sfu.cmpt276.fall2025.team14.screens.gui.GameHUD;
 import de.gurkenlabs.litiengine.Game;
 import de.gurkenlabs.litiengine.IUpdateable;
 import de.gurkenlabs.litiengine.graphics.ShapeRenderer;
+import de.gurkenlabs.litiengine.graphics.Spritesheet;
 import de.gurkenlabs.litiengine.gui.screens.GameScreen;
 import de.gurkenlabs.litiengine.resources.Resources;
 import java.awt.*;
@@ -25,12 +26,8 @@ public class InGameScreen extends GameScreen implements IUpdateable {
     // Background list for random backgrounds
     /** Collection of loaded background images. */
     private static final ArrayList<BufferedImage> backgrounds = new ArrayList<>();
-    /** Cached scaled background image. */
-    private static BufferedImage bgScaled;
     /** Index of currently selected background. */
     private static int chosenBgIndex = -1;
-    /** Last known width and height used for scaling. */
-    private static int lastW = -1, lastH = -1;
     /** Heads-up display instance. */
     private GameHUD hud;
     
@@ -43,7 +40,7 @@ public class InGameScreen extends GameScreen implements IUpdateable {
         Game.loop().attach(this);
         // Load bg0...bg4 once
         for (int i = 0; i < 5; i++) {
-            var sheet = Resources.spritesheets().get("bg" + i);
+            Spritesheet sheet = Resources.spritesheets().get("bg" + i);
             if (sheet != null) {
                 backgrounds.add(sheet.getImage());
             }
@@ -75,25 +72,10 @@ public class InGameScreen extends GameScreen implements IUpdateable {
         // Set width and height based on current window size
         int width = (int) Game.window().getResolution().getWidth();
         int height = (int) Game.window().getResolution().getHeight();
-        // Re-scale on resolution change
-        if (bgScaled == null || width != lastW || height != lastH) {
-            lastW = width; lastH = height;
-            if (chosenBgIndex >= 0 && chosenBgIndex < backgrounds.size()) {
-                BufferedImage bg = backgrounds.get(chosenBgIndex);
-                bgScaled = new BufferedImage(width, height, BufferedImage.TYPE_INT_ARGB);
-                Graphics2D g2 = bgScaled.createGraphics();
-                g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-                g2.drawImage(bg, 0, 0, width, height, null);
-                g2.dispose();
-            }
-        }
-        // Draw background (if available)
-        if (bgScaled != null) {
-            g.drawImage(bgScaled, 0, 0, null);
-        }
-        // Dark overlay
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, width, height);
+        // Draw background
+        BackgroundRenderer.renderStaticBG(g, backgrounds.get(chosenBgIndex));
+        // Background overlay to darken
+        OverlayRenderer.backgroundOverlay(g);
         // Draw world and gui
         super.render(g);
         // Green radiation overlay
@@ -138,9 +120,8 @@ public class InGameScreen extends GameScreen implements IUpdateable {
         // Set width and height based on current window size
         int width = (int) Game.window().getResolution().getWidth();
         int height = (int) Game.window().getResolution().getHeight();
-        // Dark overlay
-        g.setColor(new Color(0, 0, 0, 150));
-        g.fillRect(0, 0, width, height);
+        // Background overlay to darken
+        OverlayRenderer.backgroundOverlay(g);
         // Calculate font size based on default of 1920x1080
         double s  = Math.min(width / 1920.0, height / 1080.0);
         float pt  = Math.max(8f, (float) (100f * s));
@@ -181,7 +162,6 @@ public class InGameScreen extends GameScreen implements IUpdateable {
     public static void pickNewBackground() {
         if (!backgrounds.isEmpty()) {
             chosenBgIndex = Game.random().nextInt(backgrounds.size());
-            lastW = lastH = -1;
         }
     }
 }
