@@ -118,8 +118,9 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
     public void render(Graphics2D g) {
         super.render(g);
         // Set width and height based on current window size
-        int w = (int) Game.window().getResolution().getWidth();
-        int h = (int) Game.window().getResolution().getHeight();
+        Dimension d = getScreenSize();
+        int w = d.width;
+        int h = d.height;
         // Re-scale on resolution change
         if (w != lastWBg || h != lastHBg || bgIndex != lastBgIndex) {
             lastWBg = w; lastHBg = h; lastBgIndex = bgIndex;
@@ -222,6 +223,26 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         transMs = 0f;
     }
 
+    // helper
+    private void rescaleLogo(int w, int h) {
+        int baseW = logoBase.getWidth();
+        int baseH = logoBase.getHeight();
+
+        logoScaledW = (baseW * w) / 1920;
+        logoScaledH = (baseH * h) / 1080;
+
+        logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
+        Graphics2D g2 = logoScaled.createGraphics();
+        g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        g2.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
+        g2.dispose();
+    }
+
+    // helper
+    private Dimension getScreenSize() {
+        var res = Game.window().getResolution();
+        return new Dimension((int) res.getWidth(), (int) res.getHeight());
+    }
 
     /**
      * Renders the title screen showing the logo and “Press any key”
@@ -233,31 +254,27 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         // Disable buttons
         playButton.setVisible(false);
         exitButton.setVisible(false);
+
         // Set width and height based on current window size
-        int w = (int) Game.window().getResolution().getWidth();
-        int h = (int) Game.window().getResolution().getHeight();
+        Dimension d = getScreenSize();
+        int w = d.width;
+        int h = d.height;
+
         // --- Logo cache ---
         if (w != lastWLogo || h != lastHLogo || lastShowTitle != true) {
             lastWLogo = w; lastHLogo = h; lastShowTitle = true;
-            // Scale logo based on 1920x1080
-            int baseLogoW = logoBase.getWidth();
-            int baseLogoH = logoBase.getHeight();
-            logoScaledW = (baseLogoW * w) / 1920;
-            logoScaledH = (baseLogoH * h) / 1080;
-            // Get scaled logo
-            logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D lg = logoScaled.createGraphics();
-            lg.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            lg.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
-            lg.dispose();
+            rescaleLogo(w, h); // using helper
         }
         // Center logo
         int cx = w / 2 - logoScaledW / 2;
         int cy = logoScaledH / 3;
+
         ImageRenderer.render(g, logoScaled, cx, cy);
+
         // Calculate font size based on default of 1920x1080
         double s  = Math.min(w / 1920.0, h / 1080.0);
         float pt  = Math.max(8f, (float) (100f * s));
+
         // Set scaling font under logo
         String startText = "Press any key to continue";
         g.setRenderingHint(RenderingHints.KEY_TEXT_ANTIALIASING, RenderingHints.VALUE_TEXT_ANTIALIAS_ON);
@@ -268,9 +285,11 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
         int padY  = (int) Math.round(32 * s);
         int tx = w / 2 - textW / 2;
         int ty = cy + logoScaledH + padY + textH;
+
         // Animate text to flash
         int period = 120;        // total ticks in a cycle
         int onWindow = 90;       // ticks to stay visible
+
         int t = (int) (Game.loop().getTicks() % period);
         if (t < onWindow) {
             g.setColor(new Color(2, 34, 75, 255));
@@ -287,24 +306,16 @@ public class MainMenuScreen extends GameScreen implements IUpdateable {
      * @param g the graphics context used for drawing
      */
     private void showMenu(Graphics2D g) {
+
         // Set width and height based on current window size
-        int w = (int) Game.window().getResolution().getWidth();
-        int h = (int) Game.window().getResolution().getHeight();
+        Dimension d = getScreenSize();
+        int w = d.width;
+        int h = d.height;
+
         // --- Logo cache ---
         if (w != lastWLogo || h != lastHLogo || lastShowTitle != false) {
             lastWLogo = w; lastHLogo = h; lastShowTitle = false;
-            // Scale logo based on 1920x1080
-            int baseLogoW = logoBase.getWidth();
-            int baseLogoH = logoBase.getHeight();
-            logoScaledW = (baseLogoW * w) / 1920;
-            logoScaledH = (baseLogoH * h) / 1080;
-            xMargin     = (20 * w) / 1920;
-            // Get scaled logo
-            logoScaled = new BufferedImage(logoScaledW, logoScaledH, BufferedImage.TYPE_INT_ARGB);
-            Graphics2D lg = logoScaled.createGraphics();
-            lg.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
-            lg.drawImage(logoBase, 0, 0, logoScaledW, logoScaledH, null);
-            lg.dispose();
+            rescaleLogo(w, h); // using helper
         }
         // Draw Menu logo
         ImageRenderer.render(g, logoScaled, xMargin, 0);
