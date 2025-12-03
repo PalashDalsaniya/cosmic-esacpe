@@ -71,10 +71,35 @@ public class Vision extends Prop implements IUpdateable {
     public Enemy getAttachedEnemy() { return this.attachedEnemy; }
 
     /**
-     * Associates this vision with the specified enemy.
+     * Attaches this vision instance to the given enemy.
+     * <p>
+     * Each Vision can only be linked to one Enemy. Attempting to attach
+     * this Vision to a different Enemy indicates a logic error.
      *
-     * @param enemy the enemy to attach to this vision object
+     * @param enemy the enemy to link to this vision, or null to clear the link
+     * @throws IllegalStateException if reassigned to a different enemy
      */
-    public void setAttachedEnemy(Enemy enemy) { this.attachedEnemy = enemy; }
+    public void setAttachedEnemy(Enemy enemy) {
+
+        // clear attachment
+        if (enemy == null) {
+            this.attachedEnemy = null;
+            return;
+        }
+
+        // if vision not yet attached to enemy, allow it
+        if (this.attachedEnemy == null) {
+            this.attachedEnemy = enemy;
+            return;
+        }
+
+        // prevents reassigning this vision to a different enemy
+        if (this.attachedEnemy != enemy) {
+            throw new IllegalStateException(
+                    "Vision already attached to enemy '" + this.attachedEnemy.getName() +
+                            "'. Each Vision can only be linked to one Enemy instance."
+            );
+        }
+    }
 }
 
